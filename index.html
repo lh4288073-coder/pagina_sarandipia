@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERENDIPIA | Accesorios &amp; Estilo</title>
+  <!-- Google Fonts: Tipografías estilo pincel/grunge + editorial moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-paper: #F7F5F0;
+      --espresso: #3B2621;
+      --espresso-dark: #261714;
+      --butter: #F7E89E;
+      --cherry: #7A1C1C;
+      --ink: #1C1412;
+      --card-bg: #FFFFFF;
+      --border: #3B2621;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--espresso);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image: radial-gradient(rgba(59, 38, 33, 0.08) 1px, transparent 0);
+      background-size: 20px 20px;
+      overflow-x: hidden;
+    }
+
+    /* MARQUEE SUPERIOR */
+    .marquee {
+      background-color: var(--espresso);
+      color: var(--butter);
+      padding: 10px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--espresso-dark);
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: scroll 25s linear infinite;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--espresso);
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.8rem;
+      color: var(--butter);
+      background: var(--espresso);
+      padding: 4px 14px;
+      letter-spacing: 2px;
+      transform: rotate(-1.5deg);
+      text-decoration: none;
+      box-shadow: 4px 4px 0px var(--cherry);
+      transition: transform 0.2s ease;
+    }
+
+    .brand-logo:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--espresso);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--cherry);
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .user-btn {
+      background: #fff;
+      color: var(--espresso);
+      border: 2px solid var(--espresso);
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--espresso);
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+      max-width: 170px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--espresso);
+    }
+
+    .cart-btn {
+      background: var(--butter);
+      color: var(--espresso);
+      border: 2px solid var(--espresso);
+      padding: 8px 18px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--espresso);
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+    }
+
+    .cart-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--espresso);
+    }
+
+    /* HERO SECTION ESTILO COLLAGE */
+    .hero {
+      padding: 60px 5% 80px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .handle-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--espresso);
+      background: #EAE5D9;
+      padding: 6px 12px;
+      border: 1px dashed var(--espresso);
+      text-decoration: none;
+    }
+
+    .hero-title-wrapper {
+      margin-bottom: 24px;
+    }
+
+    .title-line-1 {
+      display: inline-block;
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(3.2rem, 6vw, 5.2rem);
+      line-height: 1;
+      background-color: var(--butter);
+      color: var(--espresso);
+      padding: 6px 22px;
+      transform: rotate(-1.5deg);
+      margin-bottom: 8px;
+    }
+
+    .title-line-2 {
+      display: inline-block;
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(3.2rem, 6vw, 5.2rem);
+      line-height: 1;
+      background-color: var(--espresso);
+      color: var(--butter);
+      padding: 6px 26px;
+      transform: rotate(1deg);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 480px;
+      margin-bottom: 30px;
+      color: #4E3832;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--espresso);
+      color: var(--butter);
+      padding: 14px 32px;
+      text-decoration: none;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 2px solid var(--espresso);
+      box-shadow: 5px 5px 0px var(--cherry);
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--espresso);
+      padding: 14px 28px;
+      text-decoration: none;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 2px solid var(--espresso);
+      display: inline-block;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--espresso);
+      color: var(--butter);
+    }
+
+    /* MOODBOARD VISUAL DERECHA */
+    .hero-collage {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .collage-card {
+      border: 2px solid var(--espresso);
+      background: #fff;
+      padding: 8px;
+      box-shadow: 6px 6px 0px var(--espresso);
+      transition: transform 0.3s ease;
+    }
+
+    .collage-card:nth-child(1) { transform: rotate(-2deg); }
+    .collage-card:nth-child(2) { transform: rotate(2deg); margin-top: 24px; }
+    .collage-card:nth-child(3) { transform: rotate(1.5deg); }
+    .collage-card:nth-child(4) { transform: rotate(-1.5deg); margin-top: 16px; background: var(--cherry); color: var(--butter); }
+
+    .collage-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.08);
+    }
+
+    .sticker-badge {
+      position: absolute;
+      top: -18px;
+      right: -10px;
+      background: var(--butter);
+      color: var(--espresso);
+      border: 2px solid var(--espresso);
+      border-radius: 50%;
+      width: 85px;
+      height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      transform: rotate(14deg);
+      box-shadow: 3px 3px 0px var(--cherry);
+      z-index: 10;
+    }
+
+    /* CATÁLOGO */
+    .catalog-section {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 60px 5% 100px;
+      border-top: 2px solid var(--espresso);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+    }
+
+    .section-title span {
+      background: var(--butter);
+      padding: 0 10px;
+      border: 1.5px solid var(--espresso);
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: #fff;
+      border: 2px solid var(--espresso);
+      color: var(--espresso);
+      padding: 9px 18px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--espresso);
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--espresso);
+      color: var(--butter);
+      box-shadow: 3px 3px 0px var(--cherry);
+    }
+
+    /* GRID DE PRODUCTOS */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 2px solid var(--espresso);
+      box-shadow: 6px 6px 0px var(--espresso);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px var(--cherry);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 270px;
+      overflow: hidden;
+      border-bottom: 2px solid var(--espresso);
+      background: #EFECE6;
+      cursor: pointer;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--espresso);
+      color: var(--butter);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      z-index: 2;
+    }
+
+    .product-info {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .product-cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--cherry);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .product-name:hover {
+      color: var(--cherry);
+      text-decoration: underline;
+    }
+
+    .product-rating-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4E3832;
+      cursor: pointer;
+    }
+
+    .product-rating-mini .stars {
+      color: #C48B12;
+      letter-spacing: 1px;
+    }
+
+    .product-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(59, 38, 33, 0.3);
+    }
+
+    .product-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-price {
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .add-cart-icon-btn {
+      background: var(--butter);
+      color: var(--espresso);
+      border: 2px solid var(--espresso);
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 2px 2px 0px var(--espresso);
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .add-cart-icon-btn:hover {
+      background: var(--espresso);
+      color: var(--butter);
+      transform: translate(-1px, -1px);
+    }
+
+    .buy-now-btn {
+      width: 100%;
+      background: var(--espresso);
+      color: var(--butter);
+      border: 2px solid var(--espresso);
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--cherry);
+      transition: transform 0.15s ease;
+    }
+
+    .buy-now-btn:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    /* BANNER EDITORIAL */
+    .editorial-banner {
+      background: var(--espresso);
+      color: var(--bg-paper);
+      padding: 70px 5%;
+      text-align: center;
+      border-top: 2px solid var(--espresso);
+      border-bottom: 2px solid var(--espresso);
+    }
+
+    .editorial-banner h2 {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--butter);
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+
+    .editorial-banner p {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: #E2D9CE;
+      line-height: 1.6;
+    }
+
+    /* BOTÓN FLOTANTE WHATSAPP */
+    .wa-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--espresso);
+      color: var(--butter);
+      border: 2px solid var(--butter);
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 4px 4px 0px var(--cherry);
+      z-index: 150;
+      transition: transform 0.2s;
+    }
+
+    .wa-float:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    /* DRAWER CARRITO */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 20, 18, 0.6);
+      display: none;
+      z-index: 200;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: var(--bg-paper);
+      border-left: 3px solid var(--espresso);
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s ease;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-header {
+      background: var(--espresso);
+      color: var(--butter);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header h3 {
+      font-family: 'Permanent Marker', cursive;
+      letter-spacing: 1.5px;
+      font-size: 1.4rem;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      color: var(--butter);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1.5px solid var(--espresso);
+      padding: 12px;
+    }
+
+    .cart-footer {
+      padding: 20px;
+      border-top: 2px solid var(--espresso);
+      background: #EFECE6;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: var(--espresso);
+      color: var(--butter);
+      border: 2px solid var(--espresso);
+      padding: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0px var(--cherry);
+    }
+
+    /* MODAL DETALLE DE PRODUCTO + RESEÑAS */
+    .product-detail-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 20, 18, 0.76);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 260;
+    }
+
+    .product-detail-overlay.open {
+      display: flex;
+    }
+
+    .product-detail-modal {
+      width: 100%;
+      max-width: 860px;
+      background: var(--bg-paper);
+      border: 3px solid var(--espresso);
+      box-shadow: 8px 8px 0px var(--espresso);
+      padding: 24px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .detail-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-main-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 2px solid var(--espresso);
+      background: #EFECE6;
+      overflow: hidden;
+      box-shadow: 5px 5px 0px var(--espresso);
+    }
+
+    .detail-main-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-thumbs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-thumb {
+      width: 58px;
+      height: 58px;
+      border: 2px solid var(--espresso);
+      object-fit: cover;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .detail-thumb.active,
+    .detail-thumb:hover {
+      opacity: 1;
+      border-color: var(--cherry);
+      transform: translate(-1px, -1px);
+    }
+
+    .detail-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--espresso);
+    }
+
+    .detail-rating-summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .detail-rating-summary .stars {
+      color: #C48B12;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+    }
+
+    .detail-price {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .detail-actions .add-cart-icon-btn {
+      padding: 11px 16px;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .detail-actions .buy-now-btn {
+      padding: 12px 16px;
+      font-size: 0.9rem;
+    }
+
+    .reviews-section {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 2px dashed var(--espresso);
+    }
+
+    .reviews-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .reviews-header h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-card {
+      background: #fff;
+      border: 2px solid var(--espresso);
+      padding: 12px;
+      box-shadow: 3px 3px 0px var(--espresso);
+    }
+
+    .review-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .review-author {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--espresso);
+    }
+
+    .review-stars {
+      color: #C48B12;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .review-date {
+      font-size: 0.72rem;
+      color: #6B534C;
+      margin-bottom: 6px;
+    }
+
+    .review-comment {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #3B2621;
+    }
+
+    .review-form-box {
+      background: #EFECE6;
+      border: 2px solid var(--espresso);
+      padding: 16px;
+    }
+
+    .review-form-box h5 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .star-pick-btn {
+      background: #fff;
+      border: 2px solid var(--espresso);
+      color: #B8A99A;
+      font-size: 1.25rem;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s;
+    }
+
+    .star-pick-btn.active {
+      background: var(--butter);
+      color: #C48B12;
+    }
+
+    .review-form-box input,
+    .review-form-box textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 2px solid var(--espresso);
+      background: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      color: var(--espresso);
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .review-form-box textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .review-submit-btn {
+      width: 100%;
+      background: var(--espresso);
+      color: var(--butter);
+      border: 2px solid var(--espresso);
+      box-shadow: 3px 3px 0px var(--cherry);
+      padding: 10px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+    }
+
+    /* MODAL REGISTRO / CUENTA */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 20, 18, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 290;
+    }
+
+    .auth-overlay.open {
+      display: flex;
+    }
+
+    .auth-modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-paper);
+      border: 3px solid var(--espresso);
+      box-shadow: 8px 8px 0px var(--espresso);
+      padding: 24px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .auth-field label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--espresso);
+    }
+
+    .auth-field input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 2px solid var(--espresso);
+      background: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--espresso);
+      outline: none;
+    }
+
+    .auth-field input:focus {
+      background: #FFFDF5;
+      border-color: var(--cherry);
+    }
+
+    .auth-privacy-note {
+      font-size: 0.78rem;
+      color: #4E3832;
+      background: #EFECE6;
+      border: 1px dashed var(--espresso);
+      padding: 10px;
+      line-height: 1.4;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      background: var(--espresso);
+      color: var(--butter);
+      border: 2px solid var(--espresso);
+      box-shadow: 4px 4px 0px var(--cherry);
+      padding: 13px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .account-card {
+      background: #fff;
+      border: 2px solid var(--espresso);
+      padding: 16px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+      font-size: 0.92rem;
+    }
+
+    .account-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      background: transparent;
+      color: var(--cherry);
+      border: 2px solid var(--cherry);
+      padding: 11px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* MODAL SISTEMA DE PAGO */
+    .payment-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 20, 18, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+
+    .payment-overlay.open {
+      display: flex;
+    }
+
+    .payment-modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-paper);
+      border: 3px solid var(--espresso);
+      box-shadow: 8px 8px 0px var(--cherry);
+      padding: 24px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .payment-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--espresso);
+      font-size: 1.4rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .payment-back {
+      background: none;
+      border: none;
+      color: var(--cherry);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .payment-title {
+      text-align: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+
+    .payment-subtitle {
+      text-align: center;
+      font-size: 0.92rem;
+      color: #4E3832;
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    .method-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .method-btn {
+      width: 100%;
+      background: #fff;
+      border: 2px solid var(--espresso);
+      box-shadow: 4px 4px 0px var(--espresso);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--espresso);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .method-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--cherry);
+      background: var(--butter);
+    }
+
+    .method-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .alias-box {
+      border: 2px dashed var(--espresso);
+      background: #fff;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .alias-value {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .copy-alias-btn {
+      background: var(--espresso);
+      color: var(--butter);
+      border: 2px solid var(--espresso);
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-alias-btn:hover {
+      background: var(--cherry);
+      border-color: var(--cherry);
+    }
+
+    .payment-amount {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 16px 0;
+      color: var(--espresso);
+    }
+
+    .payment-amount strong {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .warning-box {
+      background: var(--butter);
+      border: 2px solid var(--espresso);
+      padding: 14px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--espresso);
+    }
+
+    .warning-title {
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .confirm-wa-btn {
+      width: 100%;
+      background: var(--espresso);
+      color: var(--butter);
+      border: 2px solid var(--espresso);
+      box-shadow: 4px 4px 0px var(--cherry);
+      padding: 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .confirm-wa-btn:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 50px 5% 40px;
+      background: var(--bg-paper);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-socials a {
+      color: var(--espresso);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid var(--cherry);
+      padding-bottom: 2px;
+    }
+
+    /* RESPONSIVE TABLET */
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 36px;
+      }
+      nav a {
+        display: none;
+      }
+      .detail-grid,
+      .reviews-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* RESPONSIVE TELÉFONO (NO AFECTA A COMPUTADORA) */
+    @media (max-width: 640px) {
+      header {
+        position: sticky;
+        justify-content: space-between;
+        padding: 10px 3%;
+        min-height: 54px;
+        gap: 6px;
+      }
+
+      .brand-logo {
+        font-size: 0.98rem;
+        padding: 3px 8px;
+        letter-spacing: 1px;
+        box-shadow: 2px 2px 0px var(--cherry);
+        flex-shrink: 0;
+      }
+
+      .header-actions {
+        position: static;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+
+      .user-btn {
+        padding: 5px 7px;
+        font-size: 0.64rem;
+        max-width: 78px;
+        box-shadow: 2px 2px 0px var(--espresso);
+      }
+
+      .cart-btn {
+        padding: 5px 8px;
+        font-size: 0.66rem;
+        box-shadow: 2px 2px 0px var(--espresso);
+      }
+
+      .catalog-section {
+        padding: 36px 4% 70px;
+      }
+
+      .section-header {
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+
+      .section-title {
+        font-size: 1.32rem;
+        letter-spacing: -0.5px;
+        line-height: 1.25;
+      }
+
+      .section-title span {
+        padding: 1px 6px;
+      }
+
+      /* Filtros en tira horizontal deslizable y compacta */
+      .filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        gap: 7px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .filters::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-btn {
+        flex: 0 0 auto;
+        padding: 6px 11px;
+        font-size: 0.7rem;
+        box-shadow: 2px 2px 0px var(--espresso);
+      }
+
+      /* 2 productos por fila en teléfono */
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .product-card {
+        box-shadow: 4px 4px 0px var(--espresso);
+      }
+
+      .product-card:hover {
+        box-shadow: 5px 5px 0px var(--cherry);
+      }
+
+      .product-img-wrap {
+        height: 145px;
+      }
+
+      .product-tag {
+        top: 6px;
+        left: 6px;
+        font-size: 0.58rem;
+        padding: 2px 6px;
+      }
+
+      .product-info {
+        padding: 10px;
+      }
+
+      .product-cat {
+        font-size: 0.6rem;
+        letter-spacing: 1px;
+      }
+
+      .product-name {
+        font-size: 0.85rem;
+        line-height: 1.25;
+        margin-bottom: 4px;
+      }
+
+      .product-rating-mini {
+        font-size: 0.68rem;
+      }
+
+      .product-bottom {
+        margin-top: 8px;
+        padding-top: 8px;
+        gap: 7px;
+      }
+
+      .product-price {
+        font-size: 0.92rem;
+      }
+
+      .add-cart-icon-btn {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+      }
+
+      .buy-now-btn {
+        padding: 7px 8px;
+        font-size: 0.7rem;
+        box-shadow: 2px 2px 0px var(--cherry);
+      }
+
+      .product-detail-modal {
+        padding: 16px;
+      }
+
+      .detail-title {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CINTA SUPERIOR -->
+  <div class="marquee">
+    <div class="marquee-track">
+      ★ @HEYY.SERENDIPIA ★ ANILLOS • AROS • PULSERAS • COLLARES • CORBATINES • PELO • COMPLEMENTOS ★ @HEYY.SERENDIPIA ★ ANILLOS • AROS • PULSERAS • COLLARES • CORBATINES • PELO • COMPLEMENTOS ★
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="brand-logo">SERENDIPIA</a>
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="https://www.instagram.com/heyyserendipia/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </nav>
+    <div class="header-actions">
+      <button class="user-btn" id="header-user-btn" onclick="openAuthModal()">Registrarse</button>
+      <button class="cart-btn" onclick="toggleCart()">Bolsa (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <!-- HERO COLLAGE -->
+  <section class="hero">
+    <div>
+      <a href="https://www.instagram.com/heyyserendipia/" target="_blank" rel="noopener noreferrer" class="handle-tag">@HEYY.SERENDIPIA</a>
+      <div class="hero-title-wrapper">
+        <div class="title-line-1">SEREN</div><br>
+        <div class="title-line-2">DIPIA</div>
+      </div>
+      <p>
+        Accesorios con actitud editorial. Anillos, aros, pulseras, collares, corbatines, accesorios para el pelo y complementos elegidos para elevar tu estilo todos los días.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+        <a href="https://www.instagram.com/heyyserendipia/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Instagram</a>
+      </div>
+    </div>
+
+    <div class="hero-collage">
+      <div class="sticker-badge">NEW<br>DROP<br>★</div>
+      <div class="collage-card">
+        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" alt="Anillos y joyería">
+      </div>
+      <div class="collage-card">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Collares y aros">
+      </div>
+      <div class="collage-card">
+        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80" alt="Accesorios de pelo">
+      </div>
+      <div class="collage-card" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:24px;">
+        <span style="font-family:'Permanent Marker', cursive; font-size:1.5rem; letter-spacing:1px;">IT GIRL ESSENTIALS</span>
+        <span style="font-size:0.75rem; margin-top:8px; letter-spacing:2px;">@HEYY.SERENDIPIA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO CON TODAS LAS SECCIONES -->
+  <section id="catalogo" class="catalog-section">
+    <div class="section-header">
+      <h2 class="section-title">NUESTRAS <span>SECCIONES</span></h2>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">Todo</button>
+        <button class="filter-btn" onclick="filterProducts('anillos', this)">Anillos</button>
+        <button class="filter-btn" onclick="filterProducts('aros', this)">Aros</button>
+        <button class="filter-btn" onclick="filterProducts('pulseras', this)">Pulseras</button>
+        <button class="filter-btn" onclick="filterProducts('collares', this)">Collares</button>
+        <button class="filter-btn" onclick="filterProducts('corbatines', this)">Corbatines</button>
+        <button class="filter-btn" onclick="filterProducts('pelo', this)">Pelo</button>
+        <button class="filter-btn" onclick="filterProducts('complementos', this)">Complementos</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="products-container">
+      <!-- Se renderiza con JavaScript -->
+    </div>
+  </section>
+
+  <!-- BANNER EDITORIAL -->
+  <section class="editorial-banner">
+    <h2>DETALLES QUE HABLAN POR VOS</h2>
+    <p>
+      Encontrá las últimas novedades, ingresos semanales y combinaciones en nuestro perfil oficial de Instagram.
+    </p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="https://www.instagram.com/heyyserendipia/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:var(--butter); color:var(--espresso);">Seguir @heyyserendipia</a>
+      <a href="https://wa.me/5493865646437?text=Hola%20Serendipia!%20Quería%20hacerles%20una%20consulta" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="border-color:var(--butter); color:var(--butter);">Escribir al WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <strong style="font-family:'Permanent Marker', cursive; font-size:1.4rem;">SERENDIPIA</strong>
+      <p style="font-size:0.85rem; margin-top:4px;">© 2026 @heyyserendipia — Accesorios &amp; Complementos.</p>
+    </div>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/heyyserendipia/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://wa.me/5493865646437" target="_blank" rel="noopener noreferrer">WhatsApp (3865646437)</a>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a href="https://wa.me/5493865646437?text=Hola%20Serendipia!%20Vengo%20de%20la%20página%20web" target="_blank" rel="noopener noreferrer" class="wa-float">
+    WhatsApp ★
+  </a>
+
+  <!-- DRAWER CARRITO -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>TU BOLSA</h3>
+      <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p style="text-align:center; opacity:0.6; margin-top:40px;">Tu bolsa está vacía.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>TOTAL</span>
+        <span id="cart-total">$0</span>
+      </div>
+      <button class="checkout-btn" onclick="openPaymentModal()">Pedir por WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- MODAL DETALLE DE PRODUCTO Y RESEÑAS -->
+  <div class="product-detail-overlay" id="product-detail-overlay" onclick="closeProductDetailOnBackdrop(event)">
+    <div class="product-detail-modal" id="product-detail-modal">
+      <button class="payment-close" onclick="closeProductDetail()">✕</button>
+      <div id="product-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL REGISTRO / CUENTA -->
+  <div class="auth-overlay" id="auth-overlay" onclick="closeAuthOnBackdrop(event)">
+    <div class="auth-modal" id="auth-modal">
+      <button class="payment-close" onclick="closeAuthModal()">✕</button>
+
+      <!-- FORMULARIO DE REGISTRO -->
+      <div id="auth-register-view">
+        <h3 class="payment-title">Registrate para comprar</h3>
+        <p class="payment-subtitle">
+          Guardamos tu cuenta en este navegador para que no tengas que volver a registrarte cada vez que entres.
+        </p>
+
+        <form class="auth-form" onsubmit="handleRegisterSubmit(event)">
+          <div class="auth-field">
+            <label for="user-fullname">Nombre y apellido</label>
+            <input type="text" id="user-fullname" placeholder="Ej: Lucía Gómez" required autocomplete="name" />
+          </div>
+          <div class="auth-field">
+            <label for="user-email">Correo electrónico</label>
+            <input type="email" id="user-email" placeholder="Ej: lucia@correo.com" required autocomplete="email" />
+          </div>
+          <div class="auth-privacy-note">
+            Solo pedimos nombre, apellido y correo electrónico para identificar tu pedido. No solicitamos contraseñas ni datos sensibles.
+          </div>
+          <button type="submit" class="auth-submit-btn">Guardar y continuar</button>
+        </form>
+      </div>
+
+      <!-- VISTA DE CUENTA ACTIVA -->
+      <div id="auth-profile-view" style="display:none;">
+        <h3 class="payment-title">Tu Cuenta</h3>
+        <p class="payment-subtitle">Ya tenés tu sesión guardada en este navegador.</p>
+
+        <div class="account-card">
+          <div><strong>Nombre y apellido:</strong> <span id="profile-name"></span></div>
+          <div><strong>Correo electrónico:</strong> <span id="profile-email"></span></div>
+        </div>
+
+        <div class="account-actions">
+          <button type="button" class="auth-submit-btn" onclick="closeAuthModal()">Seguir comprando</button>
+          <button type="button" class="logout-btn" onclick="logoutUser()">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SISTEMA DE PAGO -->
+  <div class="payment-overlay" id="payment-overlay" onclick="closePaymentOnBackdrop(event)">
+    <div class="payment-modal" id="payment-modal">
+      <button class="payment-close" onclick="closePaymentModal()">✕</button>
+
+      <!-- PASO 1: ELEGIR MEDIO DE PAGO -->
+      <div id="payment-step-1">
+        <h3 class="payment-title">Elegí cómo querés pagar</h3>
+        <p class="payment-subtitle">Seleccioná la aplicación o banco con el que vas a realizar la transferencia:</p>
+
+        <div class="method-list">
+          <button class="method-btn" onclick="selectPaymentMethod('Mercado Pago')">
+            <span class="method-left"><span>💳</span><span>Mercado Pago</span></span>
+            <span>&rsaquo;</span>
+          </button>
+          <button class="method-btn" onclick="selectPaymentMethod('Ualá')">
+            <span class="method-left"><span>🟥</span><span>Ualá</span></span>
+            <span>&rsaquo;</span>
+          </button>
+          <button class="method-btn" onclick="selectPaymentMethod('BNA+ / Banco Nación')">
+            <span class="method-left"><span>🏛️</span><span>BNA+ / Banco Nación</span></span>
+            <span>&rsaquo;</span>
+          </button>
+          <button class="method-btn" onclick="selectPaymentMethod('Otro Banco / Billetera')">
+            <span class="method-left"><span>💸</span><span>Otro Banco / Billetera</span></span>
+            <span>&rsaquo;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PASO 2: DATOS DE PAGO -->
+      <div id="payment-step-2" style="display:none;">
+        <button class="payment-back" onclick="backToMethods()">&lsaquo; Cambiar medio de pago</button>
+        <h3 class="payment-title">Datos de Pago</h3>
+        <p class="payment-subtitle">
+          Vas a pagar mediante <strong id="selected-method-label">Mercado Pago</strong><br>
+          Transferí el monto total a este Alias:
+        </p>
+
+        <div class="alias-box">
+          <span class="alias-value" id="alias-text">heyserendipia</span>
+          <button class="copy-alias-btn" id="copy-alias-btn" onclick="copyPaymentAlias()">📋 Copiar</button>
+        </div>
+
+        <div class="payment-amount">
+          Monto Total a transferir: <strong id="modal-total-amount">$0</strong>
+        </div>
+
+        <div class="warning-box">
+          <div class="warning-title"><span>ⓘ</span><span>OBLIGATORIO:</span></div>
+          <p>Es imprescindible enviar el comprobante generado desde tu aplicación al número de WhatsApp oficial de la empresa para verificar tu compra.</p>
+        </div>
+
+        <button class="confirm-wa-btn" onclick="sendProofWhatsApp()">💬 Ya transferí, enviar comprobante</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CART_STORAGE_KEY = "serendipia_cart_v1";
+    const USER_STORAGE_KEY = "serendipia_user_v1";
+    const REVIEWS_STORAGE_KEY = "serendipia_reviews_v1";
+
+    // CATÁLOGO DIVIDIDO POR CATEGORÍAS (UNA LÍNEA POR PRODUCTO)
+    const products = [
+      // === ANILLOS ===
+      { id: 30, title: "set anillos x5 mod 1", category: "anillos", catLabel: "Anillos", price: 10999, tag: "", image: "productos_serendipia/primeraro.jpeg", images: ["productos_serendipia/primeraro.jpeg"] },
+      { id: 31, title: "set anillos x5 mod 2", category: "anillos", catLabel: "Anillos", price: 10999, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.34.40 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.34.40 (1).jpeg"] },
+      { id: 32, title: "set anillos x5 mod 3", category: "anillos", catLabel: "Anillos", price: 10999, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.34.40.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.34.40.jpeg"] },
+      { id: 33, title: "set anillos x5 mod 4", category: "anillos", catLabel: "Anillos", price: 10999, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.34.41 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.34.41 (1).jpeg"] },
+      { id: 34, title: "set anillos x5 mod 5", category: "anillos", catLabel: "Anillos", price: 10999, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.34.41.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.34.41.jpeg"] },
+      { id: 35, title: "anillo espiral 16 al 19", category: "anillos", catLabel: "Anillos", price: 1500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.58.33.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.58.33.jpeg"] },
+      { id: 36, title: "anillo tina 17 al 19", category: "anillos", catLabel: "Anillos", price: 1500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.01.27.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.01.27.jpeg"] },
+      { id: 37, title: "anillo sol 16 al 19", category: "anillos", catLabel: "Anillos", price: 2500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.05.34.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.05.34.jpeg"] },
+      { id: 38, title: "anillo fugaz 16 al 19", category: "anillos", catLabel: "Anillos", price: 2500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.07.35.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.07.35.jpeg"] },
+      { id: 39, title: "anillo sol y luna 16 y 19", category: "anillos", catLabel: "Anillos", price: 2500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.09.29.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.09.29.jpeg"] },
+      { id: 40, title: "anillo deseo 16 y 17", category: "anillos", catLabel: "Anillos", price: 2500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.14.38.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.14.38.jpeg"] },
+      { id: 41, title: "anillo flecha 17 al 19", category: "anillos", catLabel: "Anillos", price: 2500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.15.38.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.15.38.jpeg"] },
+      { id: 42, title: "anillo flecha brillo 17 al 19", category: "anillos", catLabel: "Anillos", price: 2500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.16.48.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.16.48.jpeg"] },
+      { id: 43, title: "anillo panal 16 al 18", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.18.36.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.18.36.jpeg"] },
+      { id: 44, title: "anillo fauna 16, 18 y 19", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.20.30.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.20.30.jpeg"] },
+      { id: 45, title: "anillo mariposa 17 y 18", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.27.20.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.27.20.jpeg"] },
+      { id: 46, title: "anillo eclipse 16 al 19", category: "anillos", catLabel: "Anillos", price: 1500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.54.43.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.54.43.jpeg"] },
+      { id: 74, title: "anillo cloti (talles 17, 18 y 19)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.31.55.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.31.55.jpeg"] },
+      { id: 75, title: "anillo cala (talle 19)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.33.44.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.33.44.jpeg"] },
+      { id: 76, title: "anillo libélula (talles 16, 17 y 18)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.36.14.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.36.14.jpeg"] },
+      { id: 77, title: "anillo bella (talles 16, 17)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.38.05.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.38.05.jpeg"] },
+      { id: 78, title: "anillo laurel (talles 16, 17, 18)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.39.22.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.39.22.jpeg"] },
+      { id: 79, title: "anillo primavera (talles 16, 17, 18 y 19)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.40.54.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.40.54.jpeg"] },
+      { id: 80, title: "anillo María (talles 16, 17)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.42.14.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.42.14.jpeg"] },
+      { id: 81, title: "anillo tres corazones (talles 16, 17)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.43.32.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.43.32.jpeg"] },
+      { id: 82, title: "anillo luna llena (talles 16, 17, 19)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.45.11.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.45.11.jpeg"] },
+      { id: 83, title: "anillo tortuga (talles 16, 17, 18)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.46.29.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.46.29.jpeg"] },
+      { id: 84, title: "anillo ola (talles 16, 17 y 18)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.47.42.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.47.42.jpeg"] },
+      { id: 85, title: "anillo rapunzel (talles 17, 19)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.49.09.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.49.09.jpeg"] },
+      { id: 86, title: "anillo dori (talles 17, 19)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.50.29.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.50.29.jpeg"] },
+      { id: 87, title: "anillo lazo (talles 17, 18)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.51.58.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.51.58.jpeg"] },
+      { id: 88, title: "anillo close (talles 17, 18)", category: "anillos", catLabel: "Anillos", price: 2000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-30 at 16.53.20.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-30 at 16.53.20.jpeg"] },
+      // === AROS ===
+      { id: 13, title: "set ear cuffs mod. 1", category: "aros", catLabel: "aros", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.52 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.52 (1).jpeg"] },
+      { id: 14, title: "set ear cuffs mod. 2", category: "aros", catLabel: "aros", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.52.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.52.jpeg"] },
+      { id: 15, title: "set ear cuffs mod. 3", category: "aros", catLabel: "aros", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.53 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.53 (1).jpeg"] },
+      { id: 16, title: "set ear cuffs mod. 4", category: "aros", catLabel: "aros", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.53 (2).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.53 (2).jpeg"] },
+      { id: 17, title: "set ear cuffs mod. 5", category: "aros", catLabel: "aros", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.53.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.53.jpeg"] },
+      { id: 18, title: "set ear cuffs mod. 6", category: "aros", catLabel: "aros", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.54 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.54 (1).jpeg"] },
+      { id: 19, title: "set ear cuffs mod. 7", category: "aros", catLabel: "aros", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.54.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.54.jpeg"] },
+      { id: 20, title: "set ear cuffs mod. 8", category: "aros", catLabel: "aros", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.55.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.55.jpeg"] },
+      { id: 21, title: "set ear cuffs mod. 9", category: "aros", catLabel: "aros", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.56.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.29.56.jpeg"] },
+
+      // === PULSERAS ===
+      { id: 22, title: "pulsera acrílico blanca", category: "pulseras", catLabel: "Pulseras", price: 3500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.30.53.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.30.53.jpeg"] },
+      { id: 23, title: "pulsera acrílico marrón claro", category: "pulseras", catLabel: "Pulseras", price: 3500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.30.53 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.30.53 (1).jpeg"] },
+      { id: 57, title: "pulsera fiore", category: "pulseras", catLabel: "Pulseras", price: 1900, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.13.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.13.jpeg"] },
+      { id: 58, title: "pulsera lisa", category: "pulseras", catLabel: "Pulseras", price: 1900, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.13 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.13 (1).jpeg"] },
+      { id: 59, title: "pulsera blanca", category: "pulseras", catLabel: "Pulseras", price: 1900, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.14.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.14.jpeg"] },
+      { id: 60, title: "pulsera corazón", category: "pulseras", catLabel: "Pulseras", price: 1500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.14 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.14 (1).jpeg"] },
+      { id: 61, title: "pulsera eslabón", category: "pulseras", catLabel: "Pulseras", price: 1500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.16.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.16.jpeg"] },
+      { id: 62, title: "pulsera arco", category: "pulseras", catLabel: "Pulseras", price: 1500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.16 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.16 (1).jpeg"] },
+      { id: 63, title: "pulsera amor", category: "pulseras", catLabel: "Pulseras", price: 1500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.16 (2).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.16 (2).jpeg"] },
+      // === COLLARES ===
+      { id: 52, title: "collar corazón negro", category: "collares", catLabel: "Collares", price: 7500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.10.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.10.jpeg"] },
+      { id: 53, title: "collar cruz", category: "collares", catLabel: "Collares", price: 7500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.11.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.11.jpeg"] },
+      { id: 54, title: "collar sello rosa", category: "collares", catLabel: "Collares", price: 3500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.11 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.11 (1).jpeg"] },
+      { id: 55, title: "collar sol", category: "collares", catLabel: "Collares", price: 7900, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.12.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.12.jpeg"] },
+      { id: 56, title: "collar aurora", category: "collares", catLabel: "Collares", price: 7500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.12 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.12 (1).jpeg"] },
+      { id: 64, title: "collar pilar", category: "collares", catLabel: "Collares", price: 7600, tag: "", image: "productos_serendipia/collarpilar.jpeg", images: ["productos_serendipia/collarpilar.jpeg"] },
+      { id: 65, title: "collar piedra", category: "collares", catLabel: "Collares", price: 7600, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.18.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.18.jpeg"] },
+      { id: 66, title: "collar sello flor", category: "collares", catLabel: "Collares", price: 3500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.17.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.17.jpeg"] },
+      { id: 67, title: "collar signo zodiacal", category: "collares", catLabel: "Collares", price: 3500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.43.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.40.43.jpeg"] },
+      { id: 68, title: "collar estrella", category: "collares", catLabel: "Collares", price: 7500, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.42.29.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.42.29.jpeg"] },
+      { id: 69, title: "collar hanna", category: "collares", catLabel: "Collares", price: 6900, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.46.08.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.46.08.jpeg"] },
+      // === CORBATINES ===
+      { id: 5, title: "Corbatín Satinado Editorial", category: "corbatines", catLabel: "Corbatines", price: 6200, tag: "Trend", image: "https://images.unsplash.com/photo-1589756823695-278bc923f962?auto=format&fit=crop&w=600&q=80", images: ["https://images.unsplash.com/photo-1589756823695-278bc923f962?auto=format&fit=crop&w=600&q=80"], reviews: [] },
+
+      // === PELO ===
+      { id: 10, title: "vincha azul", category: "pelo", catLabel: "Pelo", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.27.50 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.27.50 (1).jpeg"], reviews: [] },
+      { id: 11, title: "vincha bordo", category: "pelo", catLabel: "Pelo", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.27.50 (2).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.27.50 (2).jpeg"], reviews: [] },
+      { id: 12, title: "vincha gris", category: "pelo", catLabel: "Pelo", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.27.50.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.27.50.jpeg"], reviews: [] },
+      { id: 13, title: "vincha polka dots amarilla", category: "pelo", catLabel: "Pelo", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.28.23 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.28.23 (1).jpeg"], reviews: [] },
+      { id: 14, title: "vincha polka dots celeste", category: "pelo", catLabel: "Pelo", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.28.23.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.28.23.jpeg"], reviews: [] },
+      { id: 15, title: "vincha polka dots rosa", category: "pelo", catLabel: "Pelo", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.28.22 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.28.22 (1).jpeg"], reviews: [] },
+
+      // === COMPLEMENTOS ===
+      { id: 24, title: "cinto corazón color 1", category: "complementos", catLabel: "Complementos", price: 12000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.52 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.52 (1).jpeg", "productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.52.jpeg"] },
+      { id: 25, title: "cinto corazón color 2", category: "complementos", catLabel: "Complementos", price: 12000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.54.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.54.jpeg", "productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.53.jpeg"] },
+      { id: 26, title: "cinto disco", category: "complementos", catLabel: "Complementos", price: 12000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.55.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.55.jpeg", "productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.54 (1).jpeg"] },
+      { id: 27, title: "cinto donna color 1", category: "complementos", catLabel: "Complementos", price: 12000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.55 (2).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.55 (2).jpeg", "productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.55 (1).jpeg"] },
+      { id: 28, title: "cinto nino", category: "complementos", catLabel: "Complementos", price: 12000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.57.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.57.jpeg", "productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.56.jpeg"] },
+      { id: 29, title: "cinto donna color 2", category: "complementos", catLabel: "Complementos", price: 12000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.58.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.58.jpeg", "productos_serendipia/WhatsApp Image 2026-11-29 at 16.33.57 (1).jpeg"] },
+      { id: 47, title: "neceser color 1", category: "complementos", catLabel: "Complementos", price: 10000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.41.57 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.41.57 (1).jpeg"] },
+      { id: 48, title: "neceser color 2", category: "complementos", catLabel: "Complementos", price: 10000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.41.57 (2).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.41.57 (2).jpeg"] },
+      { id: 49, title: "neceser color 3", category: "complementos", catLabel: "Complementos", price: 10000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.41.57.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.41.57.jpeg"] },
+      { id: 50, title: "neceser color 4", category: "complementos", catLabel: "Complementos", price: 10000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.41.58.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.41.58.jpeg"] },
+      { id: 51, title: "pañuelo para el pelo - cadera ", category: "complementos", catLabel: "Complementos", price: 10000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 17.42.44.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 17.42.44.jpeg"] },
+      { id: 70, title: "brazaletes mod 1", category: "complementos", catLabel: "Complementos", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.41.50 (1).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.41.50 (1).jpeg"] },
+      { id: 71, title: "brazaletes mod 2", category: "complementos", catLabel: "Complementos", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.41.50 (2).jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.41.50 (2).jpeg"] },
+      { id: 72, title: "brazaletes mod 3", category: "complementos", catLabel: "Complementos", price: 5000, tag: "", image: "productos_serendipia/WhatsApp Image 2026-11-29 at 20.41.50.jpeg", images: ["productos_serendipia/WhatsApp Image 2026-11-29 at 20.41.50.jpeg"] },
+      { id: 73, title: "mini bag", category: "complementos", catLabel: "Complementos", price: 23900, tag: "", image: "productos_serendipia/minibag.jpeg", images: ["productos_serendipia/minibag.jpeg"] },
+    ];
+
+    let cart = loadCart();
+    let currentUser = loadUser();
+    let savedReviewsMap = loadReviewsMap();
+    let currentFilter = "all";
+    let activeDetailProductId = null;
+    let selectedReviewRating = 5;
+    let pendingPaymentAfterAuth = false;
+    let selectedPaymentMethod = "Mercado Pago";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getProductImage(p) {
+      return p.image || (Array.isArray(p.images) && p.images[0]) || "";
+    }
+
+    function getProductImages(p) {
+      const list = [];
+      if (p.image) list.push(p.image);
+      if (Array.isArray(p.images)) {
+        p.images.forEach(src => {
+          if (src && !list.includes(src)) list.push(src);
+        });
+      }
+      return list;
+    }
+
+    function loadReviewsMap() {
+      try {
+        const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveReviewsMap() {
+      try {
+        localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(savedReviewsMap));
+      } catch (e) {}
+    }
+
+    function getProductReviews(productId) {
+      const product = products.find(p => p.id === productId);
+      const baseReviews = product && Array.isArray(product.reviews) ? product.reviews : [];
+      const userReviews = Array.isArray(savedReviewsMap[productId]) ? savedReviewsMap[productId] : [];
+      return [...userReviews, ...baseReviews];
+    }
+
+    function renderStarsText(rating) {
+      const rounded = Math.round(rating);
+      return "★".repeat(Math.max(0, Math.min(5, rounded))) + "☆".repeat(Math.max(0, 5 - rounded));
+    }
+
+    function getRatingSummary(productId) {
+      const all = getProductReviews(productId);
+      if (all.length === 0) {
+        return { count: 0, avg: 0, stars: "☆☆☆☆☆", label: "Sin reseñas aún" };
+      }
+      const sum = all.reduce((acc, r) => acc + (Number(r.rating) || 0), 0);
+      const avg = sum / all.length;
+      return {
+        count: all.length,
+        avg: avg.toFixed(1),
+        stars: renderStarsText(avg),
+        label: `${avg.toFixed(1)} (${all.length} ${all.length === 1 ? "reseña" : "reseñas"})`
+      };
+    }
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function loadUser() {
+      try {
+        const raw = localStorage.getItem(USER_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && parsed.name && parsed.email) {
+          return parsed;
+        }
+        return null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveUser(user) {
+      try {
+        if (user) {
+          localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+        } else {
+          localStorage.removeItem(USER_STORAGE_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function updateUserUI() {
+      const btn = document.getElementById('header-user-btn');
+      if (currentUser && currentUser.name) {
+        const firstName = currentUser.name.trim().split(/\s+/)[0];
+        btn.innerText = `👤 ${firstName}`;
+        btn.title = `${currentUser.name} (${currentUser.email})`;
+      } else {
+        btn.innerText = "Registrarse";
+        btn.title = "Registrar cuenta";
+      }
+    }
+
+    function openAuthModal(continueToPayment = false) {
+      pendingPaymentAfterAuth = continueToPayment;
+      const regView = document.getElementById('auth-register-view');
+      const profView = document.getElementById('auth-profile-view');
+
+      if (currentUser && !continueToPayment) {
+        document.getElementById('profile-name').innerText = currentUser.name;
+        document.getElementById('profile-email').innerText = currentUser.email;
+        regView.style.display = 'none';
+        profView.style.display = 'block';
+      } else {
+        if (currentUser) {
+          document.getElementById('user-fullname').value = currentUser.name || '';
+          document.getElementById('user-email').value = currentUser.email || '';
+        }
+        profView.style.display = 'none';
+        regView.style.display = 'block';
+      }
+
+      document.getElementById('auth-overlay').classList.add('open');
+    }
+
+    function closeAuthModal() {
+      pendingPaymentAfterAuth = false;
+      document.getElementById('auth-overlay').classList.remove('open');
+    }
+
+    function closeAuthOnBackdrop(event) {
+      if (event.target.id === 'auth-overlay') {
+        closeAuthModal();
+      }
+    }
+
+    function handleRegisterSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('user-fullname').value.trim();
+      const emailInput = document.getElementById('user-email').value.trim();
+      if (!nameInput || !emailInput) return;
+
+      currentUser = { name: nameInput, email: emailInput };
+      saveUser(currentUser);
+      updateUserUI();
+
+      if (activeDetailProductId !== null) {
+        const reviewAuthorInput = document.getElementById('review-author-input');
+        if (reviewAuthorInput && !reviewAuthorInput.value.trim()) {
+          reviewAuthorInput.value = currentUser.name;
+        }
+      }
+
+      const shouldOpenPayment = pendingPaymentAfterAuth;
+      pendingPaymentAfterAuth = false;
+      document.getElementById('auth-overlay').classList.remove('open');
+
+      if (shouldOpenPayment && cart.length > 0) {
+        showPaymentModalDirect();
+      }
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      saveUser(null);
+      updateUserUI();
+      document.getElementById('user-fullname').value = '';
+      document.getElementById('user-email').value = '';
+      document.getElementById('auth-profile-view').style.display = 'none';
+      document.getElementById('auth-register-view').style.display = 'block';
+    }
+
+    function renderProducts(filter = currentFilter) {
+      currentFilter = filter;
+      const container = document.getElementById('products-container');
+      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+      
+      container.innerHTML = filtered.map(p => {
+        const ratingInfo = getRatingSummary(p.id);
+        return `
+          <article class="product-card">
+            <div class="product-img-wrap" onclick="openProductDetail(${p.id})" title="Ver producto y reseñas">
+              ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ''}
+              <img src="${getProductImage(p)}" alt="${escapeHtml(p.title)}">
+            </div>
+            <div class="product-info">
+              <div>
+                <div class="product-cat">${p.catLabel}</div>
+                <h3 class="product-name" onclick="openProductDetail(${p.id})">${escapeHtml(p.title)}</h3>
+                <div class="product-rating-mini" onclick="openProductDetail(${p.id})">
+                  <span class="stars">${ratingInfo.stars}</span>
+                  <span>${ratingInfo.count > 0 ? `(${ratingInfo.count})` : "Ver reseñas"}</span>
+                </div>
+              </div>
+              <div class="product-bottom">
+                <div class="product-price-row">
+                  <span class="product-price">$${p.price.toLocaleString('es-AR')}</span>
+                  <button class="add-cart-icon-btn" onclick="addToCart(${p.id})" title="Agregar al carrito">🛒+</button>
+                </div>
+                <button class="buy-now-btn" onclick="buyProductNow(${p.id})">Comprar</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(category);
+    }
+
+    /* DETALLE DEL PRODUCTO Y RESEÑAS */
+    function openProductDetail(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      activeDetailProductId = productId;
+      selectedReviewRating = 5;
+
+      const imgs = getProductImages(product);
+      const mainImg = imgs[0] || "";
+      const ratingInfo = getRatingSummary(productId);
+      const reviews = getProductReviews(productId);
+      const defaultAuthor = currentUser && currentUser.name ? escapeHtml(currentUser.name) : "";
+
+      const thumbsHtml = imgs.length > 1
+        ? `<div class="detail-thumbs">
+            ${imgs.map((src, idx) => `
+              <img src="${src}" alt="${escapeHtml(product.title)}" class="detail-thumb ${idx === 0 ? "active" : ""}" onclick="changeDetailMainImg(this, '${src.replace(/'/g, "\\'")}')">
+            `).join("")}
+          </div>`
+        : "";
+
+      const reviewsListHtml = reviews.length > 0
+        ? reviews.map(r => `
+            <div class="review-card">
+              <div class="review-card-top">
+                <span class="review-author">${escapeHtml(r.author || "Cliente")}</span>
+                <span class="review-stars">${renderStarsText(r.rating)}</span>
+              </div>
+              ${r.date ? `<div class="review-date">${escapeHtml(r.date)}</div>` : ""}
+              <p class="review-comment">${escapeHtml(r.comment)}</p>
+            </div>
+          `).join("")
+        : `<p style="font-size:0.88rem; opacity:0.7; background:#fff; border:1.5px dashed var(--espresso); padding:14px;">Todavía no hay reseñas para este producto. ¡Sé la primera persona en opinar!</p>`;
+
+      document.getElementById('product-detail-content').innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-gallery">
+            <div class="detail-main-img-wrap">
+              ${product.tag ? `<span class="product-tag">${product.tag}</span>` : ""}
+              <img id="detail-main-img" src="${mainImg}" alt="${escapeHtml(product.title)}">
+            </div>
+            ${thumbsHtml}
+          </div>
+
+          <div class="detail-info">
+            <div class="product-cat">${product.catLabel}</div>
+            <h3 class="detail-title">${escapeHtml(product.title)}</h3>
+            <div class="detail-rating-summary">
+              <span class="stars">${ratingInfo.stars}</span>
+              <span>${ratingInfo.label}</span>
+            </div>
+            <div class="detail-price">$${product.price.toLocaleString('es-AR')}</div>
+            <p style="font-size:0.9rem; color:#4E3832; line-height:1.5;">
+              Accesorio seleccionado de <strong>@heyy.serendipia</strong>. Podés agregarlo a tu bolsa o comprarlo directamente.
+            </p>
+            <div class="detail-actions">
+              <button class="add-cart-icon-btn" onclick="addToCart(${product.id}, true)" title="Agregar a la bolsa">🛒+ Agregar</button>
+              <button class="buy-now-btn" onclick="buyFromDetail(${product.id})">Comprar ahora</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-section">
+          <div class="reviews-header">
+            <h4>Reseñas de clientes (${reviews.length})</h4>
+            <span style="font-size:0.85rem; font-weight:700;">${ratingInfo.label}</span>
+          </div>
+
+          <div class="reviews-layout">
+            <div class="reviews-list">
+              ${reviewsListHtml}
+            </div>
+
+            <form class="review-form-box" onsubmit="submitProductReview(event, ${product.id})">
+              <h5>Dejá tu reseña</h5>
+              <div class="star-picker" id="star-picker">
+                ${[1, 2, 3, 4, 5].map(num => `
+                  <button type="button" class="star-pick-btn ${num <= selectedReviewRating ? "active" : ""}" onclick="setReviewRating(${num})" aria-label="${num} estrellas">★</button>
+                `).join("")}
+              </div>
+              <input type="text" id="review-author-input" placeholder="Tu nombre" value="${defaultAuthor}" required />
+              <textarea id="review-comment-input" placeholder="Contanos qué te pareció el producto..." required></textarea>
+              <button type="submit" class="review-submit-btn">Publicar reseña</button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('product-detail-overlay').classList.add('open');
+    }
+
+    function changeDetailMainImg(thumbEl, src) {
+      const mainImg = document.getElementById('detail-main-img');
+      if (mainImg) mainImg.src = src;
+      document.querySelectorAll('.detail-thumb').forEach(el => el.classList.remove('active'));
+      thumbEl.classList.add('active');
+    }
+
+    function setReviewRating(stars) {
+      selectedReviewRating = stars;
+      const buttons = document.querySelectorAll('#star-picker .star-pick-btn');
+      buttons.forEach((btn, index) => {
+        btn.classList.toggle('active', index < stars);
+      });
+    }
+
+    function submitProductReview(event, productId) {
+      event.preventDefault();
+      const authorEl = document.getElementById('review-author-input');
+      const commentEl = document.getElementById('review-comment-input');
+      const author = authorEl ? authorEl.value.trim() : "";
+      const comment = commentEl ? commentEl.value.trim() : "";
+      if (!author || !comment) return;
+
+      const today = new Date().toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const newReview = {
+        author,
+        rating: selectedReviewRating,
+        comment,
+        date: today
+      };
+
+      if (!Array.isArray(savedReviewsMap[productId])) {
+        savedReviewsMap[productId] = [];
+      }
+      savedReviewsMap[productId].unshift(newReview);
+      saveReviewsMap();
+
+      renderProducts(currentFilter);
+      openProductDetail(productId);
+    }
+
+    function closeProductDetail() {
+      activeDetailProductId = null;
+      document.getElementById('product-detail-overlay').classList.remove('open');
+    }
+
+    function closeProductDetailOnBackdrop(event) {
+      if (event.target.id === 'product-detail-overlay') {
+        closeProductDetail();
+      }
+    }
+
+    function buyFromDetail(id) {
+      closeProductDetail();
+      buyProductNow(id);
+    }
+
+    function addToCart(id, openDrawer = false) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ id: product.id, title: product.title, price: product.price, qty: 1 });
+      }
+      saveCart();
+      updateCartUI();
+      if (openDrawer) {
+        closeProductDetail();
+        toggleCart(true);
+      }
+    }
+
+    function buyProductNow(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      const existing = cart.find(item => item.id === id);
+      if (!existing) {
+        cart.push({ id: product.id, title: product.title, price: product.price, qty: 1 });
+        saveCart();
+        updateCartUI();
+      }
+      openPaymentModal();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      saveCart();
+      updateCartUI();
+    }
+
+    function getCartTotal() {
+      return cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      const total = getCartTotal();
+      
+      document.getElementById('cart-count').innerText = count;
+      document.getElementById('cart-total').innerText = `$${total.toLocaleString('es-AR')}`;
+
+      const itemsContainer = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `<p style="text-align:center; opacity:0.6; margin-top:40px;">Tu bolsa está vacía.</p>`;
+        return;
+      }
+
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.title}</strong><br>
+            <small>${item.qty} x $${item.price.toLocaleString('es-AR')}</small>
+          </div>
+          <button onclick="removeFromCart(${item.id})" style="background:none; border:none; color:var(--cherry); font-weight:bold; cursor:pointer;">Eliminar</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(forceOpen = null) {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-overlay');
+      const isOpen = forceOpen !== null ? forceOpen : !drawer.classList.contains('open');
+      
+      drawer.classList.toggle('open', isOpen);
+      overlay.style.display = isOpen ? 'block' : 'none';
+    }
+
+    function showPaymentModalDirect() {
+      document.getElementById('payment-step-1').style.display = 'block';
+      document.getElementById('payment-step-2').style.display = 'none';
+      document.getElementById('payment-overlay').classList.add('open');
+    }
+
+    function openPaymentModal() {
+      if (cart.length === 0) return;
+      if (!currentUser || !currentUser.name || !currentUser.email) {
+        openAuthModal(true);
+        return;
+      }
+      showPaymentModalDirect();
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-overlay').classList.remove('open');
+    }
+
+    function closePaymentOnBackdrop(event) {
+      if (event.target.id === 'payment-overlay') {
+        closePaymentModal();
+      }
+    }
+
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      document.getElementById('selected-method-label').innerText = method;
+      document.getElementById('modal-total-amount').innerText = `$${getCartTotal().toLocaleString('es-AR')}`;
+      document.getElementById('copy-alias-btn').innerText = '📋 Copiar';
+      document.getElementById('payment-step-1').style.display = 'none';
+      document.getElementById('payment-step-2').style.display = 'block';
+    }
+
+    function backToMethods() {
+      document.getElementById('payment-step-2').style.display = 'none';
+      document.getElementById('payment-step-1').style.display = 'block';
+    }
+
+    function copyPaymentAlias() {
+      navigator.clipboard.writeText("heyserendipia");
+      const btn = document.getElementById('copy-alias-btn');
+      btn.innerText = "✓ Copiado";
+      setTimeout(() => { btn.innerText = "📋 Copiar"; }, 2000);
+    }
+
+   
+function sendProofWhatsApp() {
+  if (cart.length === 0) return;
+
+  const phone = "5493865646437";
+  const total = getCartTotal();
+
+  const buyerName = currentUser && currentUser.name
+    ? currentUser.name
+    : "Cliente";
+
+  const buyerEmail = currentUser && currentUser.email
+    ? currentUser.email
+    : "No informado";
+
+  let message = `Hola SERENDIPIA! 👋
+
+Soy *${buyerName}* y realicé una compra a través de la tienda online.
+
+🛍️ *DETALLE DE MI PEDIDO:*
+
+`;
+
+  cart.forEach(item => {
+    message += `• ${item.qty}x ${item.title} — $${(item.price * item.qty).toLocaleString('es-AR')}\n`;
+  });
+
+  message += `
+💰 *TOTAL A TRANSFERIR: $${total.toLocaleString('es-AR')}*
+
+💳 *DATOS DE TRANSFERENCIA:*
+• Aplicación utilizada: ${selectedPaymentMethod}
+• Alias destinatario: *heyserendipia*
+• Estado: Transferencia realizada.
+
+📧 *DATOS DEL CLIENTE:*
+• Nombre: ${buyerName}
+• Correo: ${buyerEmail}
+
+Adjunto el comprobante de pago para que puedan verificar mi compra.
+
+¡Muchas gracias! `;
+
+  window.open(
+    `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+    '_blank'
+  );
+}
+
+
+    updateUserUI();
+    updateCartUI();
+    renderProducts();
+  </script>
+</body>
+</html>

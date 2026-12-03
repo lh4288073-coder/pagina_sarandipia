@@ -1186,7 +1186,40 @@
       gap: 10px;
       margin: 14px 0 18px;
     }
+.pickup-box {
+      border: 2px solid var(--espresso);
+      background: #fff;
+      padding: 12px 14px;
+      margin: 0 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
+    .pickup-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--espresso);
+    }
+
+    .pickup-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--espresso);
+      cursor: pointer;
+    }
+
+    .pickup-option input[type="radio"] {
+      accent-color: var(--cherry);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
     .alias-value {
       font-size: 1.1rem;
       font-weight: 800;
@@ -1688,7 +1721,17 @@
           <span class="alias-value" id="alias-text">heyserendipia</span>
           <button class="copy-alias-btn" id="copy-alias-btn" onclick="copyPaymentAlias()">📋 Copiar</button>
         </div>
-
+<div class="pickup-box">
+          <div class="pickup-title">Elegí punto de retiro:</div>
+          <label class="pickup-option">
+            <input type="radio" name="pickupPoint" value="Retirar en San Martín 1560 - Concepción" checked onchange="updatePickupChoice()" />
+            <span>Retirar en San Martín 1560 - Concepción</span>
+          </label>
+          <label class="pickup-option">
+            <input type="radio" name="pickupPoint" value="Retirar en 9 de Julio y Padre Monti - Arcadia" onchange="updatePickupChoice()" />
+            <span>Retirar en 9 de Julio y Padre Monti - Arcadia</span>
+          </label>
+        </div>
         <div class="payment-amount">
           Monto Total a transferir: <strong id="modal-total-amount">$0</strong>
         </div>
@@ -1813,7 +1856,20 @@
     let selectedReviewRating = 5;
     let pendingPaymentAfterAuth = false;
     let selectedPaymentMethod = "Mercado Pago";
+    let selectedPickupPoint = "Retirar en San Martín 1560 - Concepción";
 
+    function updatePickupChoice() {
+      const checked = document.querySelector('input[name="pickupPoint"]:checked');
+      if (checked) {
+        selectedPickupPoint = checked.value;
+      }
+    }
+
+    function resetPickupChoice() {
+      const firstRadio = document.querySelector('input[name="pickupPoint"]');
+      if (firstRadio) firstRadio.checked = true;
+      selectedPickupPoint = "Retirar en San Martín 1560 - Concepción";
+    }
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -2290,6 +2346,7 @@
 
     function selectPaymentMethod(method) {
       selectedPaymentMethod = method;
+      resetPickupChoice();
       document.getElementById('selected-method-label').innerText = method;
       document.getElementById('modal-total-amount').innerText = `$${getCartTotal().toLocaleString('es-AR')}`;
       document.getElementById('copy-alias-btn').innerText = '📋 Copiar';
@@ -2311,52 +2368,20 @@
 
    
 function sendProofWhatsApp() {
-  if (cart.length === 0) return;
-
-  const phone = "5493865646437";
-  const total = getCartTotal();
-
-  const buyerName = currentUser && currentUser.name
-    ? currentUser.name
-    : "Cliente";
-
-  const buyerEmail = currentUser && currentUser.email
-    ? currentUser.email
-    : "No informado";
-
-  let message = `Hola SERENDIPIA! 👋
-
-Soy *${buyerName}* y realicé una compra a través de la tienda online.
-
-🛍️ *DETALLE DE MI PEDIDO:*
-
-`;
-
-  cart.forEach(item => {
-    message += `• ${item.qty}x ${item.title} — $${(item.price * item.qty).toLocaleString('es-AR')}\n`;
-  });
-
-  message += `
-💰 *TOTAL A TRANSFERIR: $${total.toLocaleString('es-AR')}*
-
-💳 *DATOS DE TRANSFERENCIA:*
-• Aplicación utilizada: ${selectedPaymentMethod}
-• Alias destinatario: *heyserendipia*
-• Estado: Transferencia realizada.
-
-📧 *DATOS DEL CLIENTE:*
-• Nombre: ${buyerName}
-• Correo: ${buyerEmail}
-
-Adjunto el comprobante de pago para que puedan verificar mi compra.
-
-¡Muchas gracias! `;
-
-  window.open(
-    `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
-    '_blank'
-  );
-}
+      if (cart.length === 0) return;
+      updatePickupChoice();
+      const phone = "5493865646437";
+      const total = getCartTotal();
+      const buyerInfo = currentUser
+        ? `Cliente: *${currentUser.name}* (${currentUser.email})%0A`
+        : "";
+      let message = `Hola Serendipia! Ya transferí al alias *heyserendipia* mediante *${selectedPaymentMethod}*. Te envío el comprobante de mi pedido:%0A%0A${buyerInfo}Punto de retiro: *${selectedPickupPoint}*%0A%0A`;
+      cart.forEach(item => {
+        message += `• ${item.qty}x ${item.title} ($${(item.price * item.qty).toLocaleString('es-AR')})%0A`;
+      });
+      message += `%0A*Monto Total: $${total.toLocaleString('es-AR')}*`;
+      window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+    }
 
 
     updateUserUI();

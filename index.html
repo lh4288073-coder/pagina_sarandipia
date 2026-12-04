@@ -1609,11 +1609,11 @@
   <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
   <aside class="cart-drawer" id="cart-drawer">
     <div class="cart-header">
-      <h3>TU BOLSA</h3>
+      <h3>TU CARRITO</h3>
       <button class="close-cart" onclick="toggleCart()">✕</button>
     </div>
     <div class="cart-items" id="cart-items">
-      <p style="text-align:center; opacity:0.6; margin-top:40px;">Tu bolsa está vacía.</p>
+      <p style="text-align:center; opacity:0.6; margin-top:40px;">Tu carrito está vacío.</p>
     </div>
     <div class="cart-footer">
       <div class="cart-total">
@@ -1874,6 +1874,7 @@
 
     let cart = loadCart();
     let currentUser = loadUser();
+    let checkoutItems = [];
     let savedReviewsMap = loadReviewsMap();
     let currentFilter = "all";
     let activeDetailProductId = null;
@@ -2066,9 +2067,9 @@
       pendingPaymentAfterAuth = false;
       document.getElementById('auth-overlay').classList.remove('open');
 
-      if (shouldOpenPayment && cart.length > 0) {
-        showPaymentModalDirect();
-      }
+      if (shouldOpenPayment && checkoutItems.length > 0) {
+  showPaymentModalDirect();
+}
     }
 
     function logoutUser() {
@@ -2288,17 +2289,19 @@
       }
     }
 
-    function buyProductNow(id) {
-      const product = products.find(p => p.id === id);
-      if (!product) return;
-      const existing = cart.find(item => item.id === id);
-      if (!existing) {
-        cart.push({ id: product.id, title: product.title, price: product.price, qty: 1 });
-        saveCart();
-        updateCartUI();
-      }
-      openPaymentModal();
-    }
+function buyProductNow(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  const directPurchase = [{
+    id: product.id,
+    title: product.title,
+    price: product.price,
+    qty: 1
+  }];
+
+  openPaymentModal(directPurchase);
+}
 
     function removeFromCart(id) {
       cart = cart.filter(item => item.id !== id);
@@ -2349,14 +2352,18 @@
       document.getElementById('payment-overlay').classList.add('open');
     }
 
-    function openPaymentModal() {
-      if (cart.length === 0) return;
-      if (!currentUser || !currentUser.name || !currentUser.email) {
-        openAuthModal(true);
-        return;
-      }
-      showPaymentModalDirect();
-    }
+    function openPaymentModal(items = cart) {
+  if (!items || items.length === 0) return;
+
+  checkoutItems = items.map(item => ({ ...item }));
+
+  if (!currentUser || !currentUser.name || !currentUser.email) {
+    openAuthModal(true);
+    return;
+  }
+
+  showPaymentModalDirect();
+}
 
     function closePaymentModal() {
       document.getElementById('payment-overlay').classList.remove('open');
@@ -2372,7 +2379,12 @@
       selectedPaymentMethod = method;
       resetPickupChoice();
       document.getElementById('selected-method-label').innerText = method;
-      document.getElementById('modal-total-amount').innerText = `$${getCartTotal().toLocaleString('es-AR')}`;
+      const checkoutTotal = checkoutItems.reduce(
+  (acc, item) => acc + (item.price * item.qty), 0
+);
+
+document.getElementById('modal-total-amount').innerText =
+  `$${checkoutTotal.toLocaleString('es-AR')}`;
       document.getElementById('copy-alias-btn').innerText = '📋 Copiar';
       document.getElementById('payment-step-1').style.display = 'none';
       document.getElementById('payment-step-2').style.display = 'block';
@@ -2392,20 +2404,29 @@
 
    
 function sendProofWhatsApp() {
-      if (cart.length === 0) return;
-      updatePickupChoice();
-      const phone = "5493865646437";
-      const total = getCartTotal();
-      const buyerInfo = currentUser
-        ? `Cliente: *${currentUser.name}* (${currentUser.email})%0A`
-        : "";
-      let message = `Hola Serendipia! Ya transferí al alias *heyserendipia* mediante *${selectedPaymentMethod}*. Te envío el comprobante de mi pedido:%0A%0A${buyerInfo}Punto de retiro: *${selectedPickupPoint}*%0A%0A`;
-      cart.forEach(item => {
-        message += `• ${item.qty}x ${item.title} ($${(item.price * item.qty).toLocaleString('es-AR')})%0A`;
-      });
-      message += `%0A*Monto Total: $${total.toLocaleString('es-AR')}*`;
-      window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
-    }
+  if (checkoutItems.length === 0) return;
+
+  updatePickupChoice();
+
+  const phone = "5493865646437";
+  const total = checkoutItems.reduce(
+    (acc, item) => acc + (item.price * item.qty), 0
+  );
+
+  const buyerInfo = currentUser
+    ? `Cliente: *${currentUser.name}* (${currentUser.email})%0A`
+    : "";
+
+  let message = `Hola Serendipia! Ya transferí al alias *heyserendipia* mediante *${selectedPaymentMethod}*. Te envío el comprobante de mi pedido:%0A%0A${buyerInfo}Punto de retiro: *${selectedPickupPoint}*%0A%0A`;
+
+  checkoutItems.forEach(item => {
+    message += `• ${item.qty}x ${item.title} ($${(item.price * item.qty).toLocaleString('es-AR')})%0A`;
+  });
+
+  message += `%0A*Monto Total: $${total.toLocaleString('es-AR')}*`;
+
+  window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+}
 
 
     updateUserUI();

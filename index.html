@@ -2177,10 +2177,10 @@
             </div>
             <div class="detail-price">$${product.price.toLocaleString('es-AR')}</div>
             <p style="font-size:0.9rem; color:#4E3832; line-height:1.5;">
-              Accesorio seleccionado de <strong>@heyy.serendipia</strong>. Podés agregarlo a tu bolsa o comprarlo directamente.
+              Accesorio seleccionado de <strong>@heyy.serendipia</strong>. Podés agregarlo a tu carrito o comprarlo directamente.
             </p>
             <div class="detail-actions">
-              <button class="add-cart-icon-btn" onclick="addToCart(${product.id}, true)" title="Agregar a la bolsa">🛒+ Agregar</button>
+              <button class="add-cart-icon-btn" onclick="addToCart(${product.id}, true)" title="Agregar a al carrito">🛒+ Agregar</button>
               <button class="buy-now-btn" onclick="buyFromDetail(${product.id})">Comprar ahora</button>
             </div>
           </div>
@@ -2322,7 +2322,7 @@ function buyProductNow(id) {
 
       const itemsContainer = document.getElementById('cart-items');
       if (cart.length === 0) {
-        itemsContainer.innerHTML = `<p style="text-align:center; opacity:0.6; margin-top:40px;">Tu bolsa está vacía.</p>`;
+        itemsContainer.innerHTML = `<p style="text-align:center; opacity:0.6; margin-top:40px;">Tu carrito está vacío.</p>`;
         return;
       }
 
